@@ -1,0 +1,214 @@
+/* Floating Glass Pill Navigation */
+.global-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  width: calc(100% - 32px);
+  max-width: 790px;
+  height: 52px;
+  border-radius: 980px;
+  background: rgba(22, 22, 24, 0.78);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.nav-container {
+  height: 100%;
+  padding: 0 14px 0 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Apple SVG Logo */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  color: #f5f5f7;
+  opacity: 0.92;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-logo:hover {
+  opacity: 1;
+  transform: scale(1.12);
+}
+
+/* Pill Navigation Links */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a {
+  position: relative;
+  color: rgba(245, 245, 247, 0.8);
+  padding: 7px 14px;
+  border-radius: 980px;
+  transition: color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Glowing Active Page Indicator */
+.nav-links a.active {
+  color: #ffffff;
+  font-weight: 500;
+  background: rgba(0, 113, 227, 0.28);
+  border: 1px solid rgba(41, 151, 255, 0.5);
+  box-shadow: 0 0 16px rgba(0, 113, 227, 0.55), inset 0 0 8px rgba(41, 151, 255, 0.3);
+}
+
+.nav-links a.active::after {
+  content: "";
+  position: absolute;
+  bottom: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #2997ff;
+  box-shadow: 0 0 6px #2997ff;
+}
+
+/* Mobile Menu Checkbox Hack */
+.menu-checkbox, .menu-icon {
+  display: none;
+}
+
+/* Full-Bleed Hero Sections */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 108px 20px 0;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.hero-dark {
+  background-color: var(--bg-dark);
+  color: var(--text-light);
+}
+
+.hero-light {
+  background-color: var(--bg-card-light);
+  color: var(--text-dark);
+}
+
+/* Sub-page Header Offset */
+.subpage-header {
+  padding-top: 108px !important;
+}
+
+/* 2-Column Bento Grid */
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  padding: 0 12px 12px;
+}
+
+.bento-card {
+  min-height: 500px;
+  padding: 52px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-dark {
+  background-color: var(--bg-card-dark);
+  color: var(--text-light);
+}
+
+.card-light {
+  background-color: var(--bg-card-light);
+  color: var(--text-dark);
+}
+
+/* Footer Layout */
+.global-footer {
+  background-color: var(--bg-card-light);
+  color: var(--text-muted);
+  font-size: 12px;
+  padding: 24px 22px 40px;
+}
+
+.footer-container {
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 20px 0;
+}
+
+/* Responsive Breakpoints */
+@media (max-width: 768px) {
+  .bento-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-right: 8px;
+    cursor: pointer;
+  }
+
+  .menu-icon span {
+    width: 18px;
+    height: 1.5px;
+    background: #f5f5f7;
+    transition: transform 0.3s ease;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 62px;
+    left: 0;
+    width: 100%;
+    border-radius: 24px;
+    background: rgba(22, 22, 24, 0.95);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    padding: 0 12px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease, padding 0.35s ease;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 12px 18px;
+    font-size: 16px;
+  }
+
+  .menu-checkbox:checked ~ .nav-links {
+    max-height: 400px;
+    padding: 12px;
+  }
+}
